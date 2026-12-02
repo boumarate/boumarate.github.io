@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Studio — Retouche Photo Airbnb, Chalets &amp; Home Staging Virtuel</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: rgba(255,255,255,0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; }
+    .logo span { color: var(--accent); }
+    .lang-toggle { display: flex; gap: 8px; }
+    .lang-btn {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    .lang-btn.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .hero { text-align: center; padding: 56px 0 36px; }
+    .badge {
+      display: inline-block; background: rgba(16,185,129,0.14); color: #34d399;
+      border: 1px solid rgba(16,185,129,0.35); padding: 6px 16px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.18; font-weight: 800; max-width: 820px; margin: 0 auto 16px; }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto 28px; }
+    .cta-btn {
+      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff; text-decoration: none; font-weight: 700; padding: 14px 30px;
+      border-radius: 12px; font-size: 1.02rem; box-shadow: 0 10px 25px rgba(16,185,129,0.28);
+      transition: transform 0.2s ease;
+    }
+    .cta-btn:hover { transform: translateY(-2px); }
+    .section { padding: 34px 0; }
+    .section-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; text-align: center; }
+    .section-sub { color: var(--muted); text-align: center; margin-bottom: 24px; font-size: 0.96rem; }
+
+    /* Interactive Before/After Slider */
+    .slider-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; margin-bottom: 28px; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .slider-head h3 { font-size: 1.12rem; font-weight: 700; }
+    .slider-hint { font-size: 0.85rem; color: #34d399; font-weight: 600; }
+    .ba-wrap {
+      position: relative; width: 100%; overflow: hidden; border-radius: 12px;
+      user-select: none; touch-action: pan-y; cursor: ew-resize; aspect-ratio: 16 / 9;
+      background: #020617;
+    }
+    .ba-wrap img {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover; pointer-events: none; display: block;
+    }
+    .ba-after-clip {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
+      background: #ffffff; box-shadow: 0 0 12px rgba(0,0,0,0.7); pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%; background: #ffffff; color: #0f172a;
+      display: flex; align-items: center; justify-content: center; font-weight: 900;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5); pointer-events: none; font-size: 16px;
+    }
+    .ba-tag {
+      position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.5px; pointer-events: none;
+    }
+    .ba-tag.before { left: 14px; background: rgba(185,28,28,0.92); color: #fff; }
+    .ba-tag.after { right: 14px; background: rgba(16,155,105,0.94); color: #fff; }
+
+    /* Pricing Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-top: 20px; }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16,185,129,0.3); }
+    .price-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .price-big { font-size: 2rem; font-weight: 800; color: #34d399; margin: 10px 0; }
+    .price-big small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    .price-card ul { list-style: none; margin: 12px 0 18px; color: #cbd5e1; font-size: 0.93rem; }
+    .price-card li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .price-card li::before { content: "✓"; color: var(--accent); position: absolute; left: 0; font-weight: 800; }
+    .trust-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+      margin: 26px 0; text-align: center;
+    }
+    .trust-item {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; font-size: 0.92rem; color: #e2e8f0;
+    }
+    .trust-item strong { display: block; color: #34d399; font-size: 1.05rem; margin-bottom: 4px; }
+    footer {
+      text-align: center; padding: 34px 0 46px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.9rem; margin-top: 30px;
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="fr"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline-block; }
+    span[data-lang="fr"], a[data-lang="fr"] { display: inline-block; }
+    body.en span[data-lang="fr"], body.en a[data-lang="fr"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">◆ LE <span>STUDIO</span></div>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badge" data-lang="fr">1re photo test GRATUITE · Livraison en 24h</div>
+      <div class="badge" data-lang="en">1st Evaluation Test Photo FREE · 24h Turnaround</div>
+
+      <h1 data-lang="fr">Transformez vos photos ordinaires en visuels irrésistibles qui multiplient les réservations et visites</h1>
+      <h1 data-lang="en">Turn Ordinary Listing Photos into Magazine-Grade Visuals That Drive More Bookings &amp; Showings</h1>
+
+      <p data-lang="fr">Retouche lumière dorée, remplacement de ciel gris, foyer allumé, désencombrement et mise en scène virtuelle réaliste pour chalets Airbnb, locations courte durée et propriétaires vendeurs.</p>
+      <p data-lang="en">Golden-hour daylight retouching, overcast sky replacement, glowing fireplaces, digital decluttering, and photorealistic virtual staging for Airbnb cabins, vacation rentals, and direct home sellers.</p>
+
+      <a class="cta-btn" data-lang="fr" href="mailto:hboumarate@gmail.com?subject=Photo%20test%20gratuite%20Le%20Studio&body=Bonjour%20l'%C3%A9quipe%20Le%20Studio%2C%0A%0AVoici%20une%20photo%20brute%20pour%20essayer%20votre%20service%20gratuitement%20%3A">Demander ma photo test gratuite →</a>
+      <a class="cta-btn" data-lang="en" href="mailto:hboumarate@gmail.com?subject=Free%20Test%20Photo%20Request%20-%20Le%20Studio&body=Hi%20Le%20Studio%20Team%2C%0A%0AHere%20is%20one%20raw%20photo%20to%20try%20your%20free%20evaluation%20retouch%2Fstaging%3A">Request My Free Test Photo →</a>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-lang="fr">Comparez nos transformations Avant / Après</h2>
+      <h2 class="section-title" data-lang="en">Drag to Compare Real Before &amp; After Results</h2>
+      <p class="section-sub" data-lang="fr">Glissez le curseur de gauche à droite sur chaque photo pour voir la différence.</p>
+      <p class="section-sub" data-lang="en">Drag the center handle left and right to inspect every lighting and detail upgrade.</p>
+
+      <!-- Slider 1: Airbnb / Chalet -->
+      <div class="slider-card">
+        <div class="slider-head">
+          <h3 data-lang="fr">1. Chalets, Airbnb &amp; Locations courte durée — Retouche Lumière, Foyer &amp; Désencombrement</h3>
+          <h3 data-lang="en">1. Cabins, Airbnb &amp; Vacation Rentals — Golden-Hour Daylight, Fireplace &amp; Decluttering</h3>
+          <span class="slider-hint" data-lang="fr">↔ Glissez pour comparer</span>
+          <span class="slider-hint" data-lang="en">↔ Slide to compare</span>
+        </div>
+        <div class="ba-wrap" data-slider>
+          <img src="chalet_before.jpg" alt="Before overcast smartphone chalet photo" />
+          <div class="ba-after-clip">
+            <img src="chalet_after.jpg" alt="After Le Studio golden hour chalet retouch" />
+          </div>
+          <div class="ba-divider"></div>
+          <div class="ba-handle">⇄</div>
+          <div class="ba-tag before" data-lang="fr">AVANT</div>
+          <div class="ba-tag after" data-lang="fr">APRÈS</div>
+          <div class="ba-tag before" data-lang="en">BEFORE</div>
+          <div class="ba-tag after" data-lang="en">AFTER</div>
+        </div>
+      </div>
+
+      <!-- Slider 2: Direct Sellers / Virtual Staging -->
+      <div class="slider-card">
+        <div class="slider-head">
+          <h3 data-lang="fr">2. Maisons à vendre (pièces vides) — Mise en scène virtuelle &amp; lumière naturelle</h3>
+          <h3 data-lang="en">2. Vacant Homes for Sale — Photorealistic Virtual Staging &amp; Sunlight Enhancement</h3>
+          <span class="slider-hint" data-lang="fr">↔ Glissez pour comparer</span>
+          <span class="slider-hint" data-lang="en">↔ Slide to compare</span>
+        </div>
+        <div class="ba-wrap" data-slider>
+          <img src="staging_before.jpg" alt="Before gloomy empty living room" />
+          <div class="ba-after-clip">
+            <img src="staging_after.jpg" alt="After Le Studio virtual staging living room" />
+          </div>
+          <div class="ba-divider"></div>
+          <div class="ba-handle">⇄</div>
+          <div class="ba-tag before" data-lang="fr">AVANT</div>
+          <div class="ba-tag after" data-lang="fr">APRÈS</div>
+          <div class="ba-tag before" data-lang="en">BEFORE</div>
+          <div class="ba-tag after" data-lang="en">AFTER</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-lang="fr">Tarifs simples et transparents (sans abonnement)</h2>
+      <h2 class="section-title" data-lang="en">Simple, Transparent Launch Pricing (No Subscription)</h2>
+      <p class="section-sub" data-lang="fr">Commencez toujours par 1 photo test gratuite avec filigrane — vous ne payez que si vous adorez le résultat.</p>
+      <p class="section-sub" data-lang="en">Always start with 1 free watermarked evaluation photo — pay only if you love the result.</p>
+
+      <div class="grid">
+        <div class="price-card">
+          <div>
+            <h3 data-lang="fr">Essai Découverte</h3>
+            <h3 data-lang="en">Free Evaluation Test</h3>
+            <div class="price-big">0 $ <small data-lang="fr">/ 1re photo</small><small data-lang="en">/ 1st photo</small></div>
+            <ul data-lang="fr">
+              <li>Envoyez simplement 1 photo brute par courriel</li>
+              <li>Aperçu livré en 24 heures (avec filigrane)</li>
+              <li>Zéro engagement, aucune carte requise</li>
+            </ul>
+            <ul data-lang="en">
+              <li>Simply email us 1 raw smartphone or camera photo</li>
+              <li>Watermarked preview delivered within 24 hours</li>
+              <li>Zero obligation, no credit card required</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <h3 data-lang="fr">Pack Airbnb &amp; Retouche Pro</h3>
+            <h3 data-lang="en">Airbnb &amp; Daylight Retouch Pack</h3>
+            <div class="price-big">29 $ <small data-lang="fr">/ 5 photos (ou 49 $ / 10)</small><small data-lang="en">/ 5 photos (or $49 / 10)</small></div>
+            <ul data-lang="fr">
+              <li>Lumière dorée, ciel bleu/crépuscule, foyer allumé</li>
+              <li>Désencombrement (fils, tasses, poubelles, objets)</li>
+              <li>À l'unité : 6 $ / photo · Haute définition sans filigrane</li>
+              <li>Idéal pour chalets, Airbnb, VRBO et gîtes</li>
+            </ul>
+            <ul data-lang="en">
+              <li>Golden-hour light, blue/twilight sky &amp; cozy fire</li>
+              <li>Digital decluttering (cables, mugs, personal items)</li>
+              <li>Single photo: $6 · High-res files without watermark</li>
+              <li>Perfect for Airbnb, VRBO, cabins &amp; boutique stays</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3 data-lang="fr">Mise en Scène Virtuelle</h3>
+            <h3 data-lang="en">Full Virtual Staging Pack</h3>
+            <div class="price-big">35 $ <small data-lang="fr">/ 5 photos (ou 60 $ / 10)</small><small data-lang="en">/ 5 photos (or $60 / 10)</small></div>
+            <ul data-lang="fr">
+              <li>Ameublement réaliste sur mesure de pièces vides</li>
+              <li>Style au choix : Moderne, Chaleureux, Contemporain</li>
+              <li>À l'unité : 9 $ / photo · Retouche lumière incluse</li>
+              <li>Idéal pour maisons vacantes et ventes directes</li>
+            </ul>
+            <ul data-lang="en">
+              <li>True-to-scale luxury furnishing for empty rooms</li>
+              <li>Style of your choice: Modern, Transitional, Coastal</li>
+              <li>Single photo: $9 · Daylight enhancement included</li>
+              <li>Ideal for vacant homes, FSBO &amp; new construction</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-bar">
+        <div class="trust-item"><strong data-lang="fr">⚡ Livraison 24h</strong><strong data-lang="en">⚡ 24-Hour Delivery</strong><span data-lang="fr">Prêt à publier dès demain</span><span data-lang="en">Ready to publish tomorrow</span></div>
+        <div class="trust-item"><strong data-lang="fr">🔄 2 retouches incluses</strong><strong data-lang="en">🔄 2 Revisions Included</strong><span data-lang="fr">Ajustements gratuits sur chaque photo</span><span data-lang="en">Free adjustments on every photo</span></div>
+        <div class="trust-item"><strong data-lang="fr">🛡️ Garantie 100 %</strong><strong data-lang="en">🛡️ 100% Guarantee</strong><span data-lang="fr">Satisfait ou remboursé sans tracas</span><span data-lang="en">Full refund if not satisfied</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <p data-lang="fr"><strong>L'équipe Le Studio</strong> — Retouche Photo Immobilière, Chalets &amp; Home Staging Virtuel<br/>Contact : <a href="mailto:hboumarate@gmail.com" style="color:#34d399;">hboumarate@gmail.com</a></p>
+      <p data-lang="en"><strong>The Le Studio Team</strong> — Vacation Rental Photo Retouching &amp; Virtual Staging<br/>Contact: <a href="mailto:hboumarate@gmail.com" style="color:#34d399;">hboumarate@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('en', lang === 'en');
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+    if (window.location.search.includes('lang=en') || (navigator.language && navigator.language.startsWith('en') && !window.location.search.includes('lang=fr'))) {
+      setLang('en');
+    }
+    document.querySelectorAll('[data-slider]').forEach(wrap => {
+      const clip = wrap.querySelector('.ba-after-clip');
+      const div = wrap.querySelector('.ba-divider');
+      const handle = wrap.querySelector('.ba-handle');
+      let dragging = false;
+      function update(clientX) {
+        const rect = wrap.getBoundingClientRect();
+        let pct = ((clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(4, Math.min(96, pct));
+        clip.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        div.style.left = pct + '%';
+        handle.style.left = pct + '%';
+      }
+      wrap.addEventListener('pointerdown', e => { dragging = true; wrap.setPointerCapture(e.pointerId); update(e.clientX); });
+      wrap.addEventListener('pointermove', e => { if (dragging) update(e.clientX); });
+      wrap.addEventListener('pointerup', () => { dragging = false; });
+      wrap.addEventListener('pointercancel', () => { dragging = false; });
+    });
+  </script>
+</body>
+</html>
