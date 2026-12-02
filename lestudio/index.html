@@ -13,9 +13,9 @@
       --muted: #94a3b8;
       --accent: #10b981;
       --accent-dark: #059669;
-      --gold: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
@@ -35,7 +35,12 @@
       padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
     }
     .lang-btn.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
-    .hero { text-align: center; padding: 56px 0 36px; }
+    .success-banner {
+      display: none; background: rgba(16,185,129,0.16); border: 1px solid #10b981;
+      color: #a7f3d0; padding: 16px 20px; border-radius: 14px; margin-top: 20px;
+      text-align: center; font-weight: 600;
+    }
+    .hero { text-align: center; padding: 52px 0 34px; }
     .badge {
       display: inline-block; background: rgba(16,185,129,0.14); color: #34d399;
       border: 1px solid rgba(16,185,129,0.35); padding: 6px 16px; border-radius: 999px;
@@ -46,8 +51,8 @@
     .cta-btn {
       display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #ffffff; text-decoration: none; font-weight: 700; padding: 14px 30px;
-      border-radius: 12px; font-size: 1.02rem; box-shadow: 0 10px 25px rgba(16,185,129,0.28);
-      transition: transform 0.2s ease;
+      border-radius: 12px; font-size: 1.02rem; border: none; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(16,185,129,0.28); transition: transform 0.2s ease;
     }
     .cta-btn:hover { transform: translateY(-2px); }
     .section { padding: 34px 0; }
@@ -114,6 +119,38 @@
       border-radius: 14px; padding: 16px; font-size: 0.92rem; color: #e2e8f0;
     }
     .trust-item strong { display: block; color: #34d399; font-size: 1.05rem; margin-bottom: 4px; }
+
+    /* Direct Upload Form */
+    .form-card {
+      background: var(--card); border: 1px solid rgba(16,185,129,0.35); border-radius: 20px;
+      padding: 30px; max-width: 680px; margin: 16px auto 0; box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.88rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .field input[type="text"], .field input[type="email"], .field select, .field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14); background: #0f172a; color: #f8fafc;
+      font-size: 0.96rem; outline: none; font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .file-drop {
+      border: 2px dashed rgba(16,185,129,0.45); border-radius: 12px; padding: 16px;
+      background: rgba(16,185,129,0.06); text-align: center;
+    }
+    .file-drop input[type="file"] { color: #cbd5e1; width: 100%; cursor: pointer; }
+    .submit-full { width: 100%; padding: 15px; font-size: 1.04rem; margin-top: 6px; }
+    .alt-contact {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 0.88rem; color: var(--muted);
+    }
+    .copy-btn {
+      background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-left: 8px;
+    }
+    .copy-btn:hover { background: rgba(16,185,129,0.22); border-color: var(--accent); }
+
     footer {
       text-align: center; padding: 34px 0 46px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.9rem; margin-top: 30px;
@@ -121,9 +158,11 @@
     [data-lang="en"] { display: none; }
     body.en [data-lang="fr"] { display: none; }
     body.en [data-lang="en"] { display: block; }
-    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline-block; }
-    span[data-lang="fr"], a[data-lang="fr"] { display: inline-block; }
-    body.en span[data-lang="fr"], body.en a[data-lang="fr"] { display: none; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"], body.en label[data-lang="en"], body.en button[data-lang="en"] { display: inline-block; }
+    span[data-lang="fr"], a[data-lang="fr"], label[data-lang="fr"], button[data-lang="fr"] { display: inline-block; }
+    body.en span[data-lang="fr"], body.en a[data-lang="fr"], body.en label[data-lang="fr"], body.en button[data-lang="fr"] { display: none; }
+    .field label[data-lang="fr"], body.en .field label[data-lang="en"] { display: block; }
+    button.submit-full[data-lang="fr"], body.en button.submit-full[data-lang="en"] { display: block; }
   </style>
 </head>
 <body>
@@ -136,6 +175,11 @@
       </div>
     </header>
 
+    <div id="sent-banner" class="success-banner">
+      <span data-lang="fr">✅ Merci ! Votre demande et votre photo ont bien été reçues. L'équipe Le Studio vous envoie votre aperçu gratuit sous 24 heures !</span>
+      <span data-lang="en">✅ Thank you! Your request and photo have been received. The Le Studio Team will send back your free preview within 24 hours!</span>
+    </div>
+
     <section class="hero">
       <div class="badge" data-lang="fr">1re photo test GRATUITE · Livraison en 24h</div>
       <div class="badge" data-lang="en">1st Evaluation Test Photo FREE · 24h Turnaround</div>
@@ -146,8 +190,8 @@
       <p data-lang="fr">Retouche lumière dorée, remplacement de ciel gris, foyer allumé, désencombrement et mise en scène virtuelle réaliste pour chalets Airbnb, locations courte durée et propriétaires vendeurs.</p>
       <p data-lang="en">Golden-hour daylight retouching, overcast sky replacement, glowing fireplaces, digital decluttering, and photorealistic virtual staging for Airbnb cabins, vacation rentals, and direct home sellers.</p>
 
-      <a class="cta-btn" data-lang="fr" href="mailto:hboumarate@gmail.com?subject=Photo%20test%20gratuite%20Le%20Studio&body=Bonjour%20l'%C3%A9quipe%20Le%20Studio%2C%0A%0AVoici%20une%20photo%20brute%20pour%20essayer%20votre%20service%20gratuitement%20%3A">Demander ma photo test gratuite →</a>
-      <a class="cta-btn" data-lang="en" href="mailto:hboumarate@gmail.com?subject=Free%20Test%20Photo%20Request%20-%20Le%20Studio&body=Hi%20Le%20Studio%20Team%2C%0A%0AHere%20is%20one%20raw%20photo%20to%20try%20your%20free%20evaluation%20retouch%2Fstaging%3A">Request My Free Test Photo →</a>
+      <a class="cta-btn" data-lang="fr" href="#test-form">Demander ma photo test gratuite →</a>
+      <a class="cta-btn" data-lang="en" href="#test-form">Request My Free Test Photo →</a>
     </section>
 
     <section class="section">
@@ -214,12 +258,12 @@
             <h3 data-lang="en">Free Evaluation Test</h3>
             <div class="price-big">0 $ <small data-lang="fr">/ 1re photo</small><small data-lang="en">/ 1st photo</small></div>
             <ul data-lang="fr">
-              <li>Envoyez simplement 1 photo brute par courriel</li>
+              <li>Envoyez 1 photo brute via le formulaire ci-dessous</li>
               <li>Aperçu livré en 24 heures (avec filigrane)</li>
               <li>Zéro engagement, aucune carte requise</li>
             </ul>
             <ul data-lang="en">
-              <li>Simply email us 1 raw smartphone or camera photo</li>
+              <li>Upload 1 raw smartphone or camera photo below</li>
               <li>Watermarked preview delivered within 24 hours</li>
               <li>Zero obligation, no credit card required</li>
             </ul>
@@ -274,9 +318,73 @@
       </div>
     </section>
 
+    <!-- Direct Upload Form Section -->
+    <section class="section" id="test-form">
+      <h2 class="section-title" data-lang="fr">Essayez gratuitement sur 1 de vos photos</h2>
+      <h2 class="section-title" data-lang="en">Try It Free on 1 of Your Own Photos</h2>
+      <p class="section-sub" data-lang="fr">Remplissez ce formulaire rapide avec 1 photo brute : nous vous retournons votre aperçu Avant / Après sous 24h.</p>
+      <p class="section-sub" data-lang="en">Upload 1 raw photo below and we'll send back your watermarked Before / After preview within 24 hours — zero obligation.</p>
+
+      <div class="form-card">
+        <form action="https://formsubmit.co/hboumarate@gmail.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="Nouvelle demande photo test gratuite - Le Studio" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" id="next-url" value="https://boumarate.github.io/lestudio/?sent=1" />
+
+          <div class="form-row">
+            <div class="field">
+              <label data-lang="fr" for="name">Votre prénom / nom</label>
+              <label data-lang="en" for="name">Your name</label>
+              <input type="text" id="name" name="name" required placeholder="Alex / Chalet du Lac" />
+            </div>
+            <div class="field">
+              <label data-lang="fr" for="email">Votre courriel (pour recevoir la photo)</label>
+              <label data-lang="en" for="email">Your email (where we send your test)</label>
+              <input type="email" id="email" name="email" required placeholder="vous@exemple.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-lang="fr" for="service">Service souhaité</label>
+            <label data-lang="en" for="service">Service needed</label>
+            <select id="service" name="service">
+              <option value="Retouche Airbnb / Chalet (Lumière, Foyer, Désencombrement)">Retouche Chalet / Airbnb — Lumière, Foyer &amp; Désencombrement</option>
+              <option value="Mise en scène virtuelle (Pièce vide)">Mise en scène virtuelle (Virtual Staging — Pièce vide)</option>
+              <option value="Les deux / Both">Les deux / Both</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label data-lang="fr" for="photo">Joindre 1 photo brute (JPG / PNG — téléphone ou appareil photo)</label>
+            <label data-lang="en" for="photo">Attach 1 raw photo (JPG / PNG — smartphone or camera)</label>
+            <div class="file-drop">
+              <input type="file" id="photo" name="attachment" accept="image/png, image/jpeg, image/webp" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-lang="fr" for="notes">Style souhaité ou lien de votre annonce (optionnel)</label>
+            <label data-lang="en" for="notes">Preferred style or listing link (optional)</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="Ex: lumière dorée chaleureuse, foyer allumé, style moderne..."></textarea>
+          </div>
+
+          <button type="submit" class="cta-btn submit-full" data-lang="fr">Envoyer ma photo test gratuite →</button>
+          <button type="submit" class="cta-btn submit-full" data-lang="en">Send My Free Test Photo Request →</button>
+        </form>
+
+        <div class="alt-contact">
+          <span data-lang="fr">Vous préférez envoyer directement par courriel ?</span>
+          <span data-lang="en">Prefer sending directly from your inbox?</span>
+          <strong style="color:#34d399; margin-left:6px;">hboumarate@gmail.com</strong>
+          <button type="button" class="copy-btn" onclick="copyEmail(this)">Copier / Copy</button>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      <p data-lang="fr"><strong>L'équipe Le Studio</strong> — Retouche Photo Immobilière, Chalets &amp; Home Staging Virtuel<br/>Contact : <a href="mailto:hboumarate@gmail.com" style="color:#34d399;">hboumarate@gmail.com</a></p>
-      <p data-lang="en"><strong>The Le Studio Team</strong> — Vacation Rental Photo Retouching &amp; Virtual Staging<br/>Contact: <a href="mailto:hboumarate@gmail.com" style="color:#34d399;">hboumarate@gmail.com</a></p>
+      <p data-lang="fr"><strong>L'équipe Le Studio</strong> — Retouche Photo Immobilière, Chalets &amp; Home Staging Virtuel</p>
+      <p data-lang="en"><strong>The Le Studio Team</strong> — Vacation Rental Photo Retouching &amp; Virtual Staging</p>
     </footer>
   </div>
 
@@ -285,9 +393,19 @@
       document.body.classList.toggle('en', lang === 'en');
       document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('next-url').value = 'https://boumarate.github.io/lestudio/?sent=1&lang=' + lang;
+    }
+    if (window.location.search.includes('sent=1')) {
+      document.getElementById('sent-banner').style.display = 'block';
     }
     if (window.location.search.includes('lang=en') || (navigator.language && navigator.language.startsWith('en') && !window.location.search.includes('lang=fr'))) {
       setLang('en');
+    }
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('hboumarate@gmail.com').then(() => {
+        btn.textContent = '✓ Copié !';
+        setTimeout(() => { btn.textContent = 'Copier / Copy'; }, 2000);
+      });
     }
     document.querySelectorAll('[data-slider]').forEach(wrap => {
       const clip = wrap.querySelector('.ba-after-clip');
