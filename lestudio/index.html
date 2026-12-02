@@ -43,9 +43,11 @@
     .hero { text-align: center; padding: 52px 0 34px; }
     .badge {
       display: inline-block; background: rgba(16,185,129,0.14); color: #34d399;
-      border: 1px solid rgba(16,185,129,0.35); padding: 6px 16px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 700; margin-bottom: 18px;
+      border: 1px solid rgba(16,185,129,0.35); padding: 8px 18px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 700; margin-bottom: 18px;
+      text-decoration: none; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease;
     }
+    .badge:hover { background: rgba(16,185,129,0.26); transform: translateY(-1px); }
     h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.18; font-weight: 800; max-width: 840px; margin: 0 auto 16px; }
     .hero p { color: var(--muted); font-size: 1.08rem; max-width: 700px; margin: 0 auto 28px; }
     .cta-btn {
@@ -177,8 +179,8 @@
     </div>
 
     <section class="hero">
-      <div class="badge" data-lang="fr">1re photo test GRATUITE · Livraison en 24h</div>
-      <div class="badge" data-lang="en">1st Evaluation Test Photo FREE · 24h Turnaround</div>
+      <a class="badge" data-lang="fr" href="#test-form">Demander ma photo test gratuite · Livraison en 24h →</a>
+      <a class="badge" data-lang="en" href="#test-form">Request My Free Test Photo · 24h Turnaround →</a>
 
       <h1 data-lang="fr">Des photos irrésistibles pour vendre votre maison plus vite ou louer votre chalet plus cher</h1>
       <h1 data-lang="en">Magazine-Grade Photos to Sell Your Home Faster or Boost Your Airbnb Bookings</h1>
