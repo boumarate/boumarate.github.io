@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Le Studio — Retouche Photo Airbnb, Chalets &amp; Home Staging Virtuel</title>
+  <title>Le Studio — Retouche Photo Immobilière, Maisons à Vendre &amp; Chalets Airbnb</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -46,8 +46,8 @@
       border: 1px solid rgba(16,185,129,0.35); padding: 6px 16px; border-radius: 999px;
       font-size: 0.85rem; font-weight: 700; margin-bottom: 18px;
     }
-    h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.18; font-weight: 800; max-width: 820px; margin: 0 auto 16px; }
-    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto 28px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.18; font-weight: 800; max-width: 840px; margin: 0 auto 16px; }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 700px; margin: 0 auto 28px; }
     .cta-btn {
       display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #ffffff; text-decoration: none; font-weight: 700; padding: 14px 30px;
@@ -155,17 +155,13 @@
       text-align: center; padding: 34px 0 46px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.9rem; margin-top: 30px;
     }
-    [data-lang="en"] { display: none; }
-    body.en [data-lang="fr"] { display: none; }
-    body.en [data-lang="en"] { display: block; }
-    body.en span[data-lang="en"], body.en a[data-lang="en"], body.en label[data-lang="en"], body.en button[data-lang="en"] { display: inline-block; }
-    span[data-lang="fr"], a[data-lang="fr"], label[data-lang="fr"], button[data-lang="fr"] { display: inline-block; }
-    body.en span[data-lang="fr"], body.en a[data-lang="fr"], body.en label[data-lang="fr"], body.en button[data-lang="fr"] { display: none; }
-    .field label[data-lang="fr"], body.en .field label[data-lang="en"] { display: block; }
-    button.submit-full[data-lang="fr"], body.en button.submit-full[data-lang="en"] { display: block; }
+
+    /* Strict 100% single-language visibility */
+    body.fr [data-lang="en"] { display: none !important; }
+    body.en [data-lang="fr"] { display: none !important; }
   </style>
 </head>
-<body>
+<body class="fr">
   <div class="container">
     <header>
       <div class="logo">◆ LE <span>STUDIO</span></div>
@@ -184,11 +180,11 @@
       <div class="badge" data-lang="fr">1re photo test GRATUITE · Livraison en 24h</div>
       <div class="badge" data-lang="en">1st Evaluation Test Photo FREE · 24h Turnaround</div>
 
-      <h1 data-lang="fr">Transformez vos photos ordinaires en visuels irrésistibles qui multiplient les réservations et visites</h1>
-      <h1 data-lang="en">Turn Ordinary Listing Photos into Magazine-Grade Visuals That Drive More Bookings &amp; Showings</h1>
+      <h1 data-lang="fr">Des photos irrésistibles pour vendre votre maison plus vite ou louer votre chalet plus cher</h1>
+      <h1 data-lang="en">Magazine-Grade Photos to Sell Your Home Faster or Boost Your Airbnb Bookings</h1>
 
-      <p data-lang="fr">Retouche lumière dorée, remplacement de ciel gris, foyer allumé, désencombrement et mise en scène virtuelle réaliste pour chalets Airbnb, locations courte durée et propriétaires vendeurs.</p>
-      <p data-lang="en">Golden-hour daylight retouching, overcast sky replacement, glowing fireplaces, digital decluttering, and photorealistic virtual staging for Airbnb cabins, vacation rentals, and direct home sellers.</p>
+      <p data-lang="fr">Que vous vendiez votre propriété vous-même (DuProprio, vente directe) ou que vous louiez un chalet / Airbnb : nous transformons vos photos prises au téléphone en visuels lumineux, épurés et professionnels en 24 heures.</p>
+      <p data-lang="en">Whether you are selling your home yourself (FSBO) or hosting a cabin / Airbnb vacation rental: we transform everyday smartphone photos into bright, decluttered, magazine-quality visuals within 24 hours.</p>
 
       <a class="cta-btn" data-lang="fr" href="#test-form">Demander ma photo test gratuite →</a>
       <a class="cta-btn" data-lang="en" href="#test-form">Request My Free Test Photo →</a>
@@ -200,33 +196,11 @@
       <p class="section-sub" data-lang="fr">Glissez le curseur de gauche à droite sur chaque photo pour voir la différence.</p>
       <p class="section-sub" data-lang="en">Drag the center handle left and right to inspect every lighting and detail upgrade.</p>
 
-      <!-- Slider 1: Airbnb / Chalet -->
+      <!-- Slider 1: Direct Home Sellers / Virtual Staging -->
       <div class="slider-card">
         <div class="slider-head">
-          <h3 data-lang="fr">1. Chalets, Airbnb &amp; Locations courte durée — Retouche Lumière, Foyer &amp; Désencombrement</h3>
-          <h3 data-lang="en">1. Cabins, Airbnb &amp; Vacation Rentals — Golden-Hour Daylight, Fireplace &amp; Decluttering</h3>
-          <span class="slider-hint" data-lang="fr">↔ Glissez pour comparer</span>
-          <span class="slider-hint" data-lang="en">↔ Slide to compare</span>
-        </div>
-        <div class="ba-wrap" data-slider>
-          <img src="chalet_before.jpg" alt="Before overcast smartphone chalet photo" />
-          <div class="ba-after-clip">
-            <img src="chalet_after.jpg" alt="After Le Studio golden hour chalet retouch" />
-          </div>
-          <div class="ba-divider"></div>
-          <div class="ba-handle">⇄</div>
-          <div class="ba-tag before" data-lang="fr">AVANT</div>
-          <div class="ba-tag after" data-lang="fr">APRÈS</div>
-          <div class="ba-tag before" data-lang="en">BEFORE</div>
-          <div class="ba-tag after" data-lang="en">AFTER</div>
-        </div>
-      </div>
-
-      <!-- Slider 2: Direct Sellers / Virtual Staging -->
-      <div class="slider-card">
-        <div class="slider-head">
-          <h3 data-lang="fr">2. Maisons à vendre (pièces vides) — Mise en scène virtuelle &amp; lumière naturelle</h3>
-          <h3 data-lang="en">2. Vacant Homes for Sale — Photorealistic Virtual Staging &amp; Sunlight Enhancement</h3>
+          <h3 data-lang="fr">1. Propriétaires vendeurs (vente directe) — Mise en scène virtuelle &amp; lumière naturelle</h3>
+          <h3 data-lang="en">1. Homeowners Selling Direct (FSBO) — Photorealistic Virtual Staging &amp; Daylight</h3>
           <span class="slider-hint" data-lang="fr">↔ Glissez pour comparer</span>
           <span class="slider-hint" data-lang="en">↔ Slide to compare</span>
         </div>
@@ -243,12 +217,34 @@
           <div class="ba-tag after" data-lang="en">AFTER</div>
         </div>
       </div>
+
+      <!-- Slider 2: Airbnb / Chalet -->
+      <div class="slider-card">
+        <div class="slider-head">
+          <h3 data-lang="fr">2. Chalets, Airbnb &amp; Locations courte durée — Lumière dorée, Foyer &amp; Désencombrement</h3>
+          <h3 data-lang="en">2. Cabins, Airbnb &amp; Vacation Rentals — Golden-Hour Daylight, Fireplace &amp; Decluttering</h3>
+          <span class="slider-hint" data-lang="fr">↔ Glissez pour comparer</span>
+          <span class="slider-hint" data-lang="en">↔ Slide to compare</span>
+        </div>
+        <div class="ba-wrap" data-slider>
+          <img src="chalet_before.jpg" alt="Before overcast smartphone chalet photo" />
+          <div class="ba-after-clip">
+            <img src="chalet_after.jpg" alt="After Le Studio golden hour chalet retouch" />
+          </div>
+          <div class="ba-divider"></div>
+          <div class="ba-handle">⇄</div>
+          <div class="ba-tag before" data-lang="fr">AVANT</div>
+          <div class="ba-tag after" data-lang="fr">APRÈS</div>
+          <div class="ba-tag before" data-lang="en">BEFORE</div>
+          <div class="ba-tag after" data-lang="en">AFTER</div>
+        </div>
+      </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title" data-lang="fr">Tarifs simples et transparents (sans abonnement)</h2>
-      <h2 class="section-title" data-lang="en">Simple, Transparent Launch Pricing (No Subscription)</h2>
-      <p class="section-sub" data-lang="fr">Commencez toujours par 1 photo test gratuite avec filigrane — vous ne payez que si vous adorez le résultat.</p>
+      <h2 class="section-title" data-lang="fr">Tarifs simples pour particuliers et propriétaires</h2>
+      <h2 class="section-title" data-lang="en">Simple Pricing for Homeowners &amp; Rental Hosts</h2>
+      <p class="section-sub" data-lang="fr">Commencez toujours par 1 photo test gratuite (avec filigrane) — vous ne payez que si vous adorez le résultat.</p>
       <p class="section-sub" data-lang="en">Always start with 1 free watermarked evaluation photo — pay only if you love the result.</p>
 
       <div class="grid">
@@ -272,40 +268,40 @@
 
         <div class="price-card featured">
           <div>
-            <h3 data-lang="fr">Pack Airbnb &amp; Retouche Pro</h3>
-            <h3 data-lang="en">Airbnb &amp; Daylight Retouch Pack</h3>
+            <h3 data-lang="fr">Pack Retouche Pro (Maison &amp; Chalet)</h3>
+            <h3 data-lang="en">Pro Daylight &amp; Airbnb Retouch Pack</h3>
             <div class="price-big">29 $ <small data-lang="fr">/ 5 photos (ou 49 $ / 10)</small><small data-lang="en">/ 5 photos (or $49 / 10)</small></div>
             <ul data-lang="fr">
               <li>Lumière dorée, ciel bleu/crépuscule, foyer allumé</li>
-              <li>Désencombrement (fils, tasses, poubelles, objets)</li>
+              <li>Désencombrement (fils, tasses, objets personnels)</li>
               <li>À l'unité : 6 $ / photo · Haute définition sans filigrane</li>
-              <li>Idéal pour chalets, Airbnb, VRBO et gîtes</li>
+              <li>Idéal pour maisons déjà meublées, chalets et Airbnb</li>
             </ul>
             <ul data-lang="en">
               <li>Golden-hour light, blue/twilight sky &amp; cozy fire</li>
               <li>Digital decluttering (cables, mugs, personal items)</li>
               <li>Single photo: $6 · High-res files without watermark</li>
-              <li>Perfect for Airbnb, VRBO, cabins &amp; boutique stays</li>
+              <li>Ideal for furnished homes for sale, cabins &amp; Airbnb</li>
             </ul>
           </div>
         </div>
 
         <div class="price-card">
           <div>
-            <h3 data-lang="fr">Mise en Scène Virtuelle</h3>
+            <h3 data-lang="fr">Pack Mise en Scène Virtuelle</h3>
             <h3 data-lang="en">Full Virtual Staging Pack</h3>
             <div class="price-big">35 $ <small data-lang="fr">/ 5 photos (ou 60 $ / 10)</small><small data-lang="en">/ 5 photos (or $60 / 10)</small></div>
             <ul data-lang="fr">
               <li>Ameublement réaliste sur mesure de pièces vides</li>
               <li>Style au choix : Moderne, Chaleureux, Contemporain</li>
               <li>À l'unité : 9 $ / photo · Retouche lumière incluse</li>
-              <li>Idéal pour maisons vacantes et ventes directes</li>
+              <li>Idéal pour vendre une maison vide ou à rafraîchir</li>
             </ul>
             <ul data-lang="en">
               <li>True-to-scale luxury furnishing for empty rooms</li>
               <li>Style of your choice: Modern, Transitional, Coastal</li>
               <li>Single photo: $9 · Daylight enhancement included</li>
-              <li>Ideal for vacant homes, FSBO &amp; new construction</li>
+              <li>Ideal for selling a vacant home direct (FSBO)</li>
             </ul>
           </div>
         </div>
@@ -327,16 +323,16 @@
 
       <div class="form-card">
         <form action="https://formsubmit.co/hboumarate@gmail.com" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="Nouvelle demande photo test gratuite - Le Studio" />
+          <input type="hidden" name="_subject" id="hidden-subject" value="Nouvelle demande photo test gratuite - Le Studio" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" id="next-url" value="https://boumarate.github.io/lestudio/?sent=1" />
+          <input type="hidden" name="_next" id="next-url" value="https://boumarate.github.io/lestudio/?sent=1&lang=fr" />
 
           <div class="form-row">
             <div class="field">
               <label data-lang="fr" for="name">Votre prénom / nom</label>
               <label data-lang="en" for="name">Your name</label>
-              <input type="text" id="name" name="name" required placeholder="Alex / Chalet du Lac" />
+              <input type="text" id="name" name="name" required placeholder="Ex : Sophie Tremblay" />
             </div>
             <div class="field">
               <label data-lang="fr" for="email">Votre courriel (pour recevoir la photo)</label>
@@ -346,13 +342,9 @@
           </div>
 
           <div class="field">
-            <label data-lang="fr" for="service">Service souhaité</label>
-            <label data-lang="en" for="service">Service needed</label>
-            <select id="service" name="service">
-              <option value="Retouche Airbnb / Chalet (Lumière, Foyer, Désencombrement)">Retouche Chalet / Airbnb — Lumière, Foyer &amp; Désencombrement</option>
-              <option value="Mise en scène virtuelle (Pièce vide)">Mise en scène virtuelle (Virtual Staging — Pièce vide)</option>
-              <option value="Les deux / Both">Les deux / Both</option>
-            </select>
+            <label data-lang="fr" for="service">Votre projet</label>
+            <label data-lang="en" for="service">Your project</label>
+            <select id="service" name="service"></select>
           </div>
 
           <div class="field">
@@ -366,7 +358,7 @@
           <div class="field">
             <label data-lang="fr" for="notes">Style souhaité ou lien de votre annonce (optionnel)</label>
             <label data-lang="en" for="notes">Preferred style or listing link (optional)</label>
-            <textarea id="notes" name="notes" rows="2" placeholder="Ex: lumière dorée chaleureuse, foyer allumé, style moderne..."></textarea>
+            <textarea id="notes" name="notes" rows="2" placeholder="Ex : lumière dorée chaleureuse, foyer allumé, salon moderne..."></textarea>
           </div>
 
           <button type="submit" class="cta-btn submit-full" data-lang="fr">Envoyer ma photo test gratuite →</button>
@@ -377,36 +369,96 @@
           <span data-lang="fr">Vous préférez envoyer directement par courriel ?</span>
           <span data-lang="en">Prefer sending directly from your inbox?</span>
           <strong style="color:#34d399; margin-left:6px;">hboumarate@gmail.com</strong>
-          <button type="button" class="copy-btn" onclick="copyEmail(this)">Copier / Copy</button>
+          <button type="button" class="copy-btn" id="copy-btn" onclick="copyEmail(this)">Copier</button>
         </div>
       </div>
     </section>
 
     <footer>
-      <p data-lang="fr"><strong>L'équipe Le Studio</strong> — Retouche Photo Immobilière, Chalets &amp; Home Staging Virtuel</p>
-      <p data-lang="en"><strong>The Le Studio Team</strong> — Vacation Rental Photo Retouching &amp; Virtual Staging</p>
+      <p data-lang="fr"><strong>L'équipe Le Studio</strong> — Retouche Photo Immobilière, Vente Directe &amp; Chalets Airbnb</p>
+      <p data-lang="en"><strong>The Le Studio Team</strong> — Home Seller Photo Enhancement, Virtual Staging &amp; Airbnb Retouching</p>
     </footer>
   </div>
 
   <script>
+    const FORM_TEXT = {
+      fr: {
+        title: "Le Studio — Retouche Photo Immobilière, Maisons à Vendre & Chalets Airbnb",
+        namePlaceholder: "Ex : Sophie Tremblay",
+        emailPlaceholder: "vous@exemple.com",
+        notesPlaceholder: "Ex : lumière dorée chaleureuse, foyer allumé, meubler le salon en style moderne...",
+        copy: "Copier",
+        copied: "✓ Copié !",
+        subject: "Nouvelle demande photo test gratuite - Le Studio",
+        options: [
+          "Vente de ma maison (Mise en scène virtuelle / Retouche photo)",
+          "Chalet / Airbnb / Location courte durée (Lumière, Foyer, Désencombrement)",
+          "Les deux / Autre propriété"
+        ]
+      },
+      en: {
+        title: "Le Studio — Home Seller Photo Retouching, Virtual Staging & Airbnb Photos",
+        namePlaceholder: "e.g., Sarah Miller",
+        emailPlaceholder: "you@example.com",
+        notesPlaceholder: "e.g., warm golden-hour sunlight, lit fireplace, modern living room staging...",
+        copy: "Copy",
+        copied: "✓ Copied!",
+        subject: "New Free Test Photo Request - Le Studio",
+        options: [
+          "Selling my home (Virtual Staging / Photo Enhancement)",
+          "Cabin / Airbnb / Short-Term Rental (Daylight, Fireplace & Decluttering)",
+          "Both / Other property"
+        ]
+      }
+    };
+
+    let currentLang = 'fr';
+
     function setLang(lang) {
-      document.body.classList.toggle('en', lang === 'en');
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.body.classList.remove('fr', 'en');
+      document.body.classList.add(lang);
       document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      const t = FORM_TEXT[lang];
+      document.title = t.title;
+      document.getElementById('name').placeholder = t.namePlaceholder;
+      document.getElementById('email').placeholder = t.emailPlaceholder;
+      document.getElementById('notes').placeholder = t.notesPlaceholder;
+      document.getElementById('copy-btn').textContent = t.copy;
+      document.getElementById('hidden-subject').value = t.subject;
       document.getElementById('next-url').value = 'https://boumarate.github.io/lestudio/?sent=1&lang=' + lang;
+
+      const sel = document.getElementById('service');
+      const prevIdx = sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+      sel.innerHTML = '';
+      t.options.forEach((optText, i) => {
+        const opt = document.createElement('option');
+        opt.value = optText;
+        opt.textContent = optText;
+        if (i === prevIdx) opt.selected = true;
+        sel.appendChild(opt);
+      });
     }
+
     if (window.location.search.includes('sent=1')) {
       document.getElementById('sent-banner').style.display = 'block';
     }
     if (window.location.search.includes('lang=en') || (navigator.language && navigator.language.startsWith('en') && !window.location.search.includes('lang=fr'))) {
       setLang('en');
+    } else {
+      setLang('fr');
     }
+
     function copyEmail(btn) {
       navigator.clipboard.writeText('hboumarate@gmail.com').then(() => {
-        btn.textContent = '✓ Copié !';
-        setTimeout(() => { btn.textContent = 'Copier / Copy'; }, 2000);
+        btn.textContent = FORM_TEXT[currentLang].copied;
+        setTimeout(() => { btn.textContent = FORM_TEXT[currentLang].copy; }, 2000);
       });
     }
+
     document.querySelectorAll('[data-slider]').forEach(wrap => {
       const clip = wrap.querySelector('.ba-after-clip');
       const div = wrap.querySelector('.ba-divider');
